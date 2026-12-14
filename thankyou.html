@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>You're in! — Little Learners Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fdf8f6; --paper2:#fdeef2; --card:#ffffff; --ink:#1a2430; --muted:#5c6673;
+    --brick:#d81b74; --brick-d:#b01360; --gold:#f0a829; --green:#2f7d52; --line:#e6e0d4;
+    --shadow:0 18px 44px rgba(22,32,45,.12); --shadow-sm:0 2px 10px rgba(22,32,45,.06);
+    --disp:'Fraunces',Georgia,serif; --body:'Libre Franklin',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);background:var(--card)}
+  header .wrap{display:flex;align-items:center;justify-content:center;padding:14px 24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.2rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .brand img{height:44px;width:auto;display:block}
+  main{padding:54px 0 40px;text-align:center}
+  .check{width:84px;height:84px;border-radius:50%;background:#eaf4ee;border:2px solid var(--green);display:grid;place-items:center;margin:0 auto 24px}
+  .check svg{width:44px;height:44px}
+  .eyebrow{display:inline-block;font-weight:700;font-size:.82rem;color:var(--brick);letter-spacing:.04em;margin-bottom:14px}
+  h1{font-family:var(--disp);font-weight:600;font-size:2.4rem;line-height:1.1;letter-spacing:-.01em}
+  .lead{color:var(--muted);font-size:1.1rem;max-width:52ch;margin:16px auto 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:30px 28px;margin:34px 0;text-align:left}
+  .card h2{font-family:var(--disp);font-weight:600;font-size:1.3rem;margin-bottom:6px}
+  .card .sub{color:var(--muted);font-size:.98rem;margin-bottom:20px}
+  .steps{display:grid;gap:16px}
+  .step{display:flex;gap:16px;align-items:flex-start}
+  .step .n{flex:0 0 32px;width:32px;height:32px;border-radius:9px;background:var(--paper2);color:var(--brick-d);font-family:var(--disp);font-weight:700;display:grid;place-items:center}
+  .step b{display:block;font-size:1.02rem}
+  .step p{color:var(--muted);font-size:.95rem}
+  .btn{display:inline-block;background:var(--brick);color:#fff;font-weight:600;font-size:1.05rem;padding:16px 34px;border-radius:9px;text-decoration:none;box-shadow:0 6px 16px rgba(216,27,116,.24);transition:transform .14s,background .14s}
+  .btn:hover{background:var(--brick-d);transform:translateY(-1px)}
+  .mt{margin-top:26px}
+  .fine{color:var(--muted);font-size:.88rem;margin-top:16px}
+  .reassure{background:var(--paper2);border-radius:14px;padding:22px 24px;margin-top:30px;text-align:left;display:flex;gap:16px;align-items:center}
+  .reassure svg{flex:0 0 auto}
+  .reassure b{display:block}
+  .reassure span{color:var(--muted);font-size:.95rem}
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.86rem}
+  footer a{color:var(--brick);text-decoration:none}
+  @media(max-width:600px){h1{font-size:1.9rem}main{padding:38px 0 30px}.card{padding:24px 20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap"><a class="brand" href="/"><img src="logo_mark.png" alt="">Little Learners Library</a></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="check" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M12 25l8 8 16-18" stroke="#2f7d52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <span class="eyebrow">Payment confirmed</span>
+    <h1>You're in. Welcome, founding member!</h1>
+    <p class="lead">Your spot in Little Learners Library is locked in — 14,000+ K-3 printables plus all four founding bonuses, yours for life. No more Sunday-night worksheet hunts.</p>
+
+    <div class="card">
+      <h2>What happens next</h2>
+      <div class="sub">Your login details are on the way to your inbox right now.</div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><b>Check your email</b><p>We just sent your login and access link to the email you used at checkout. If it's not there in a couple of minutes, check spam or promotions.</p></div></div>
+        <div class="step"><div class="n">2</div><div><b>Open the Start-Here Kit for your grade</b><p>Pre-K, K, 1st, 2nd or 3rd — it points you to the right first lesson so you're never lost in a big library.</p></div></div>
+        <div class="step"><div class="n">3</div><div><b>Print your first page tonight</b><p>Search the skill you're teaching, hit print, and you're done. That's the whole system.</p></div></div>
+      </div>
+      <!-- SWAP href for your real members-area / access link -->
+      <div class="mt"><a class="btn" href="https://YOUR-MEMBERS-AREA">Open my library →</a></div>
+      <div class="fine">Can't find your email? Write to <a href="mailto:hello@littlelearnerslibrary.com" style="color:var(--brick)">hello@littlelearnerslibrary.com</a> and we'll get you in.</div>
+    </div>
+
+    <div class="reassure">
+      <svg width="40" height="40" viewBox="0 0 48 48" fill="none"><path d="M24 3l17 6v11c0 12-7.5 20.5-17 25C14.5 40.5 7 32 7 20V9l17-6z" fill="#eaf4ee" stroke="#2f7d52" stroke-width="2"/><path d="M16 24l5.5 5.5L33 18" stroke="#2f7d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>You're covered for 60 days.</b><span>Use it, print from it, teach with it. If it doesn't save you at least one prep night, email us for a full refund — and keep the bonuses.</span></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Little Learners Library · <a href="/">Back to home</a></div>
+</footer>
+</body>
+</html>
