@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>One smaller option · Little Learners Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fdf8f6; --paper2:#fdeef2; --card:#ffffff; --ink:#1a2430; --muted:#5c6673;
+    --brick:#d81b74; --brick-d:#b01360; --gold:#f0a829; --green:#2f7d52; --line:#e6e0d4;
+    --shadow:0 18px 44px rgba(22,32,45,.12); --shadow-sm:0 2px 10px rgba(22,32,45,.06);
+    --disp:'Fraunces',Georgia,serif; --body:'Libre Franklin',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px}
+  .topbar{background:#1a2430;color:#fff;text-align:center;font-weight:600;font-size:.92rem;padding:11px 16px}
+  .topbar b{color:var(--gold)}
+  header .wrap{display:flex;align-items:center;justify-content:center;padding:14px 24px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.2rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+  .brand img{height:44px;width:auto;display:block}
+  main{padding:40px 0 48px;text-align:center}
+  .eyebrow{display:inline-block;font-weight:700;font-size:.82rem;color:var(--brick);letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-family:var(--disp);font-weight:600;font-size:2.3rem;line-height:1.1;letter-spacing:-.01em}
+  .lead{color:var(--muted);font-size:1.1rem;max-width:56ch;margin:16px auto 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:34px 30px;margin:30px 0;text-align:left}
+  .card h2{font-family:var(--disp);font-weight:600;font-size:1.3rem;text-align:center;margin-bottom:18px}
+  .vlist{display:grid;gap:11px;max-width:420px;margin:0 auto}
+  .vlist div{padding-left:26px;position:relative;font-size:.98rem}
+  .vlist div::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+  .price{text-align:center;margin:26px 0 6px}
+  .price .per{color:var(--muted);font-size:.9rem;font-weight:600}
+  .price .big{font-family:var(--disp);font-weight:700;font-size:3rem;line-height:1;margin:2px 0}
+  .price .note{color:var(--muted);font-size:.9rem}
+  .btn{display:block;width:100%;max-width:520px;margin:20px auto 0;background:var(--brick);color:#fff;font-weight:700;font-size:1.12rem;padding:18px 28px;border-radius:11px;text-decoration:none;text-align:center;box-shadow:0 8px 20px rgba(216,27,116,.28);transition:transform .14s,background .14s}
+  .btn:hover{background:var(--brick-d);transform:translateY(-1px)}
+  .btn small{display:block;font-weight:500;font-size:.82rem;opacity:.9;margin-top:4px}
+  .decline{display:block;text-align:center;margin:18px auto 0;color:var(--muted);font-size:.95rem;text-decoration:underline}
+  @media(max-width:600px){h1{font-size:1.75rem}.card{padding:26px 20px}}
+</style>
+</head>
+<body>
+<div class="topbar">Last step — <b>one smaller option</b> before your library opens.</div>
+<header>
+  <div class="wrap"><a class="brand" href="javascript:void(0)"><img src="logo_mark.png" alt="">Little Learners Library</a></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="eyebrow">No worries · here's a lighter upgrade</span>
+    <h1>Not the whole Vault? Just grab the two biggest subjects.</h1>
+    <p class="lead">Skip the full 50,000. Add only the <b>Math + Literacy Mega-Expansion</b> — roughly 18,000 extra pages in the two subjects you'll reach for most — for a one-time <b>$19</b>.</p>
+
+    <div class="card">
+      <h2>What the $19 expansion adds</h2>
+      <div class="vlist">
+        <div>Math: counting, place value, fluency, word problems</div>
+        <div>Literacy: phonics, sight words, comprehension</div>
+        <div>Writing &amp; handwriting practice by grade</div>
+        <div>Organized by skill, same as your library</div>
+        <div>Lands in your account instantly — no new login</div>
+      </div>
+      <div class="price">
+        <div class="per">One-time, added to your order:</div>
+        <div class="big">$19</div>
+        <div class="note">A third of the full-Vault price, for the two subjects you use most.</div>
+      </div>
+      <!-- SWAP href for your real Stripe 1-click downsell / Payment Link -->
+      <a class="btn" href="https://YOUR-CHECKOUT/downsell-core">Yes — add the Math + Literacy expansion for $19<small>Instant access · same 60-day guarantee</small></a>
+      <a class="decline" href="thankyou.html">No thanks — take me to my library.</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
