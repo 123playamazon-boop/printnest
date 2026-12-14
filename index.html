@@ -324,11 +324,20 @@
     <span class="eyebrow">Beyond the classroom</span>
     <h2>Screen-free learning for every "I'm bored"</h2>
     <p class="lead" style="margin-top:14px">Hand them a tablet and they zone out. Hand them the right page and they lean in, learning without even noticing. One tap of the printer turns dead time into real progress, anywhere.</p>
-    <div class="occ">
-      <div><b>Rainy days and school breaks</b><span>No more "I'm bored" by 9am. A whole summer of activities already on your drive.</span></div>
-      <div><b>Restaurants and waiting rooms</b><span>Slide a maze or counting page across the table and actually finish your coffee.</span></div>
-      <div><b>Road trips and flights</b><span>Print a stack before you go. Quiet, happy kids and zero screens the whole way.</span></div>
-      <div><b>The kid who can't sit still</b><span>Short, hands-on, colorful pages built to hold a wiggly kid's attention.</span></div>
+    <style>
+      .occg{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:10px}
+      .occard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:var(--shadow-sm)}
+      .occard img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center 35%;display:block}
+      .occard .t{padding:18px 20px}
+      .occard b{font-family:var(--disp);font-weight:600;font-size:1.08rem;display:block;margin-bottom:5px}
+      .occard span{color:var(--muted);font-size:.95rem}
+      @media(max-width:620px){.occg{grid-template-columns:1fr}}
+    </style>
+    <div class="occg">
+      <div class="occard"><img src="occ_rainy.jpg" alt="A child coloring a printed worksheet at home on a rainy day"><div class="t"><b>Rainy days and school breaks</b><span>No more "I'm bored" by 9am. A whole summer of activities already on your drive.</span></div></div>
+      <div class="occard"><img src="occ_cafe.jpg" alt="A child doing a printed maze at a cafe while a parent relaxes"><div class="t"><b>Restaurants and waiting rooms</b><span>Slide a maze or counting page across the table and actually finish your coffee.</span></div></div>
+      <div class="occard"><img src="occ_roadtrip.jpg" alt="A child in a car with a clipboard of printed activity pages"><div class="t"><b>Road trips and flights</b><span>Print a stack before you go. Quiet, happy kids and zero screens the whole way.</span></div></div>
+      <div class="occard"><img src="occ_wiggly.jpg" alt="An energetic child absorbed in a colorful printed coloring page"><div class="t"><b>The kid who can't sit still</b><span>Short, hands-on, colorful pages built to hold a wiggly kid's attention.</span></div></div>
     </div>
     <p class="afterline" style="max-width:52ch">None of it is busywork. Every page builds the letters, numbers, focus and fine-motor skills kids carry into the classroom, side by side with you instead of a screen.</p>
   </div>
