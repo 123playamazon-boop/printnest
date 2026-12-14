@@ -121,7 +121,8 @@
   .bonus .val{margin-top:9px;font-size:.84rem;font-weight:600}
   .bonus .val s{color:var(--muted);font-weight:400;margin-right:6px}
   .bonus .val em{color:var(--green);font-style:normal}
-  @media(max-width:760px){.bonuses{grid-template-columns:1fr}}
+  .bonus .bcover{width:118px;height:auto;flex:0 0 118px;border-radius:9px;border:1px solid var(--line);box-shadow:var(--shadow-sm);align-self:flex-start;display:block}
+  @media(max-width:760px){.bonuses{grid-template-columns:1fr}.bonus .bcover{width:96px;flex:0 0 96px}}
 
   .personas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 30px}
   .persona img{border-radius:12px;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line);width:100%}
@@ -408,10 +409,10 @@
     <h2>Four founding-member bonuses</h2>
     <p class="lead" style="margin-top:14px">Each one removes a reason to hesitate.</p>
     <div class="bonuses">
-      <div class="bonus"><div class="num">01</div><div><h3>Start-Here Kits by grade</h3><p>A curated set for Pre-K, K, 1st, 2nd and 3rd, so you are never lost in a large library. Print your first lesson in minutes.</p><div class="val"><em>Included free</em></div></div></div>
-      <div class="bonus"><div class="num">02</div><div><h3>Print, Laminate &amp; Reuse Guide</h3><p>How to print, laminate and reuse your favorite pages so one download lasts the whole year, for a class or for siblings.</p><div class="val"><em>Included free</em></div></div></div>
-      <div class="bonus"><div class="num">03</div><div><h3>The No-Prep Starter Pack</h3><p>One hundred ready-to-print pages to use the moment you log in.</p><div class="val"><em>Included free</em></div></div></div>
-      <div class="bonus"><div class="num">04</div><div><h3>Editable Teaching Slides</h3><p>Done-for-you lesson slides you can adjust in minutes.</p><div class="val"><em>Included free</em></div></div></div>
+      <div class="bonus"><img class="bcover" src="bonus1.jpg" alt="Start-Here Kits by Grade bonus cover"><div><h3>Start-Here Kits by grade</h3><p>A curated set for Pre-K, K, 1st, 2nd and 3rd, so you are never lost in a large library. Print your first lesson in minutes.</p><div class="val"><em>Included free</em></div></div></div>
+      <div class="bonus"><img class="bcover" src="bonus2.jpg" alt="Print, Laminate and Reuse Guide bonus cover"><div><h3>Print, Laminate &amp; Reuse Guide</h3><p>How to print, laminate and reuse your favorite pages so one download lasts the whole year, for a class or for siblings.</p><div class="val"><em>Included free</em></div></div></div>
+      <div class="bonus"><img class="bcover" src="bonus3.jpg" alt="No-Prep Starter Pack bonus cover"><div><h3>The No-Prep Starter Pack</h3><p>One hundred ready-to-print pages to use the moment you log in.</p><div class="val"><em>Included free</em></div></div></div>
+      <div class="bonus"><img class="bcover" src="bonus4.jpg" alt="Editable Teaching Slides bonus cover"><div><h3>Editable Teaching Slides</h3><p>Done-for-you lesson slides you can adjust in minutes.</p><div class="val"><em>Included free</em></div></div></div>
     </div>
   </div>
 </section>
