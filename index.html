@@ -42,6 +42,9 @@
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:20px}
   .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.28rem;letter-spacing:-.02em}
   .brand .m{width:28px;height:28px;border-radius:7px;background:var(--brick);color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:700}
+  .brand .logomark{height:50px;width:auto;display:block}
+  footer .brand .logomark{height:40px}
+  @media(max-width:760px){.brand .logomark{height:40px}.brand{font-size:1.1rem;gap:8px}header .wrap{height:auto;padding-top:12px;padding-bottom:12px}}
   header nav{display:flex;gap:28px;font-size:.92rem;font-weight:500;color:var(--muted)}
   header nav a:hover{color:var(--ink)}
   header .hcta{background:var(--brick);color:#fff;font-weight:600;font-size:.9rem;padding:9px 18px;border-radius:7px}
@@ -201,7 +204,7 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="m">L</span>Little Learners Library</a>
+    <a class="brand" href="#top"><img class="logomark" src="logo_mark.png" alt="">Little Learners Library</a>
     <nav>
       <a href="#problem">The problem</a>
       <a href="#library">The library</a>
@@ -549,7 +552,7 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="brand"><span class="m">L</span>Little Learners Library</div>
+        <div class="brand"><img class="logomark" src="logo_mark.png" alt="">Little Learners Library</div>
         <p style="max-width:34ch">The done-for-you K-3 printable library for teachers, homeschool parents and tutors.</p>
       </div>
       <div>
