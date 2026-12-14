@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrintNest</title>
+<meta name="description" content="PrintNest — the prep-free K-3 printable library for teachers and homeschool parents. 14,000+ ready-to-print pages across literacy, math, writing, logic, art and life skills. One payment, yours forever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* PrintNest — editorial authority look. Serif display (Fraunces) + news-grade sans (Libre Franklin). Sober navy + brick. No candy, minimal emoji. Single light theme. */
+  :root{
+    --paper:#f7f6f2; --paper2:#efece4; --card:#ffffff; --ink:#16212e; --muted:#586472;
+    --brick:#b23a2e; --brick-d:#8f2c22; --gold:#a9792b; --navy:#16212e;
+    --mark:#f3e2b3; --green:#2f7d52; --line:#e3ddd0; --soft:#f0ece2;
+    --shadow:0 14px 36px rgba(20,30,45,.10); --shadow-sm:0 4px 14px rgba(20,30,45,.07);
+    --disp:'Fraunces',Georgia,'Times New Roman',serif; --body:'Libre Franklin',system-ui,sans-serif; color-scheme:light;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:var(--disp);line-height:1.14;margin:0;font-weight:600;letter-spacing:-.01em}
+  a{color:inherit}
+  .kicker{display:inline-block;font-family:var(--body);font-weight:700;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brick);margin-bottom:14px}
+  .kicker.mut{color:var(--muted)}
+  .mark{background:linear-gradient(180deg,transparent 62%,var(--mark) 62%);padding:0 .06em}
+  .btn{display:inline-flex;flex-direction:column;align-items:center;gap:3px;background:var(--brick);color:#fff;font-family:var(--body);font-weight:700;font-size:1.05rem;text-decoration:none;padding:16px 32px;border-radius:7px;box-shadow:0 8px 18px rgba(178,58,46,.22);transition:transform .15s,background .15s;border:none;cursor:pointer;text-align:center;letter-spacing:.01em}
+  .btn:hover{background:var(--brick-d);transform:translateY(-1px)}
+  .btn .sm{font-weight:500;font-size:.74rem;opacity:.92;letter-spacing:.02em}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+  .btn.ghost:hover{background:var(--soft)}
+  .center{text-align:center}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 15px;font-size:.86rem;font-weight:600;box-shadow:var(--shadow-sm)}
+  .chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brick)}
+  .sechead{font-size:2rem;margin-bottom:10px;font-weight:600} .seclead{color:var(--muted);max-width:62ch;margin:0 auto 28px;font-size:1.05rem}
+  .ph{border:1px dashed var(--brick);border-radius:8px;background:var(--soft);color:var(--brick-d);font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;min-height:150px}
+  section{padding:56px 0}
+  @media(max-width:640px){.sechead{font-size:1.6rem}.btn{font-size:1rem;padding:15px 24px}}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<style>.bar{background:var(--navy);color:#fff;text-align:center;font-size:.86rem;font-weight:500;padding:11px 16px;letter-spacing:.01em}.bar b{color:#f0cf8f;font-weight:700}</style>
+<div class="bar">Founding launch — <b>14,000+ pages for a one-time $47</b>, less than a single workbook. When founding spots fill, it's monthly-only.</div>
+
+<!-- ===== NAV ===== -->
+<style>
+  .nav{position:sticky;top:0;z-index:50;background:rgba(247,246,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+  .logo{font-family:var(--disp);font-weight:700;font-size:1.3rem;color:var(--ink);display:flex;align-items:center;gap:9px;letter-spacing:-.02em}
+  .logo .mk{width:26px;height:26px;background:var(--brick);border-radius:5px;display:inline-block;position:relative;flex:0 0 auto}
+  .logo .mk::after{content:"P";position:absolute;inset:0;color:#fff;font-size:.95rem;font-weight:700;display:grid;place-items:center;font-family:var(--disp)}
+  .nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-weight:600;font-size:.9rem}
+  .nav ul a{text-decoration:none;color:var(--ink)} .nav ul a:hover{color:var(--brick)}
+  .nav .cta{background:var(--brick);color:#fff;text-decoration:none;font-weight:700;padding:9px 18px;border-radius:7px;font-size:.88rem}
+  @media(max-width:820px){.nav ul{display:none}}
+</style>
+<nav class="nav">
+  <div class="wrap">
+    <div class="logo"><span class="mk"></span>PrintNest</div>
+    <ul>
+      <li><a href="#method">The method</a></li>
+      <li><a href="#inside">What's inside</a></li>
+      <li><a href="#samples">Peek inside</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#plans">Pricing</a></li>
+    </ul>
+    <a class="cta" href="#plans">Get started →</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<style>
+  .hero{text-align:center;background:var(--paper);padding-top:50px;border-bottom:1px solid var(--line)}
+  .starpill{display:inline-flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 15px;font-size:.85rem;font-weight:600;box-shadow:var(--shadow-sm);margin-bottom:22px}
+  .stars{color:var(--gold);letter-spacing:1px}
+  .hero h1{font-size:3rem;max-width:17ch;margin:0 auto;font-weight:600}
+  .hero .lead{font-size:1.18rem;color:var(--muted);max-width:56ch;margin:22px auto 0}
+  .hero .lead b{color:var(--ink);font-weight:600}
+  @media(max-width:640px){.hero h1{font-size:2.1rem}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <span class="kicker">14,000+ ready-to-print pages · for teachers &amp; parents of kids 3–8</span>
+    <div><span class="starpill"><span class="stars">★★★★★</span> Built for the classroom and the kitchen table</span></div>
+    <h1>Stop hunting. Stop paying $5 a page. <span class="mark">14,000 kid-ready printables, done.</span></h1>
+    <p class="lead">Whether you're a teacher walking in Monday or a mom at the kitchen table on a rainy Saturday — the exact page your kid needs is <b>already here, already printed</b>, ready in under two minutes. 14,000+ pages across every core K-3 skill: counting, reading, writing, logic, fine-motor. <b>Screen-free activities that actually teach</b> — short enough to hold even a kid who won't sit still, at home, in the car, at the restaurant, all summer long. One payment. Yours forever.</p>
+    <div class="chips">
+      <span class="chip">14,000+ pages</span>
+      <span class="chip">Screen-free learning</span>
+      <span class="chip">Print in 2 minutes</span>
+      <span class="chip">One payment — $47</span>
+    </div>
+    <a class="btn" href="#plans">Get instant access<span class="sm">14,000+ pages · founding lifetime for one payment of $47</span></a>
+    <div style="max-width:960px;margin:40px auto 0;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)"><img src="hero.jpg" alt="Teacher and young students working through printed worksheets together at a classroom table" style="display:block;width:100%;height:auto"></div>
+  </div>
+</section>
+
+<!-- ===== PRICE STRIP ===== -->
+<style>
+  .pricestrip{background:var(--navy);color:#fff;text-align:center}
+  .pricestrip .lock{font-size:.84rem;opacity:.85;font-weight:500;letter-spacing:.02em}
+  .pricestrip .big{font-family:var(--disp);font-weight:600;font-size:2.4rem;margin:8px 0}
+  .pricestrip .big .old{font-size:1rem;opacity:.7;text-decoration:line-through;font-weight:400;vertical-align:middle;margin-right:10px;font-family:var(--body)}
+  .pricestrip .ben{font-size:.95rem;opacity:.9;max-width:50ch;margin:0 auto 20px}
+  .pricestrip .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+  .pricestrip .chip::before{background:#f0cf8f}
+</style>
+<section class="pricestrip">
+  <div class="wrap">
+    <div class="lock">Instant access · 30-day result guarantee · one-time payment</div>
+    <div class="big"><span class="old">$256+ value</span>Founding lifetime — $47</div>
+    <p class="ben">Less than a single $25 workbook — for the whole library, forever, for every kid you've got. Print each page as many times as you want.</p>
+    <a class="btn ghost" href="#plans">See the plans →</a>
+    <div class="chips" style="margin-top:20px">
+      <span class="chip">Instant access</span>
+      <span class="chip">Secure checkout</span>
+      <span class="chip">30-day result guarantee</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAIN ===== -->
+<style>
+  #pain{text-align:center}
+  #pain .expl{color:var(--muted);max-width:62ch;margin:0 auto 28px}#pain .expl b{color:var(--ink)}
+  .painlist{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px;margin:0 auto;text-align:left}
+  .pitem{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brick);border-radius:8px;padding:16px 18px;box-shadow:var(--shadow-sm);font-weight:500}
+  .bridge{font-family:var(--disp);font-weight:600;font-size:1.3rem;color:var(--ink);max-width:40ch;margin:30px auto 0}
+  @media(max-width:640px){.painlist{grid-template-columns:1fr}}
+</style>
+<section id="pain">
+  <div class="wrap">
+    <span class="kicker mut">The real problem</span>
+    <h2 class="sechead">You finish teaching the skill — then lose Sunday night hunting for something that matches</h2>
+    <p class="expl">"Teacher tired" is real. You spend all day on stage, then burn your own evening — and your own paycheck — <b>hunting fifteen tabs</b> for one worksheet that matches what you taught. Every. Single. Week. Sound familiar?</p>
+    <div style="max-width:820px;margin:6px auto 26px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)"><img src="pain.jpg" alt="A teacher up late at night, surrounded by stacks of workbooks and a long to-do list" style="display:block;width:100%;height:auto"></div>
+    <div class="painlist">
+      <div class="pitem">Hunting for one worksheet that actually matches what you taught today</div>
+      <div class="pitem">Printables that are a wall of text — or so dull the kids check out in 30 seconds</div>
+      <div class="pitem">Kids who won't sit still for a worksheet that looks like a tax form</div>
+      <div class="pitem">Paying $5 a page, then losing the file in a graveyard of tabs and old emails</div>
+    </div>
+    <p class="bridge">What if every page you'll ever need was already waiting — one click, already printed?</p>
+  </div>
+</section>
+
+<!-- ===== METHOD ===== -->
+<style>
+  #method{text-align:center;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .msteps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:860px;margin:28px auto 0}
+  .ms{border:1px solid var(--line);border-radius:8px;padding:24px 20px;text-align:left;background:var(--paper)}
+  .ms .n{font-family:var(--disp);font-weight:700;font-size:1.5rem;color:var(--brick);margin-bottom:10px}
+  .ms b{font-family:var(--disp);font-weight:600;display:block;margin-bottom:5px;font-size:1.1rem}.ms span{font-size:.93rem;color:var(--muted)}
+  @media(max-width:640px){.msteps{grid-template-columns:1fr}}
+</style>
+<section id="method">
+  <div class="wrap">
+    <span class="kicker">The prep-free method</span>
+    <h2 class="sechead">Teach the skill. Pull the match. Prep's done.</h2>
+    <p class="seclead">Every resource is organized by subject and skill — so the page that matches today's lesson is a search away. No hunting, no reformatting.</p>
+    <div class="msteps">
+      <div class="ms"><div class="n">01</div><b>Teach your skill</b><span>Whatever you taught today — short a, blends, addition to 20.</span></div>
+      <div class="ms"><div class="n">02</div><b>Pull the exact match</b><span>Search by subject or skill, and the right low-prep page is right there.</span></div>
+      <div class="ms"><div class="n">03</div><b>Print and go</b><span>No prep, no reformatting. It drops straight into tomorrow's lesson.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT'S INSIDE ===== -->
+<style>
+  #inside{background:var(--paper);text-align:center}
+  .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:860px;margin:0 auto;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .g9{background:var(--card);padding:22px 18px;text-align:left}
+  .g9 b{font-family:var(--disp);font-weight:600;display:block;font-size:1.05rem}.g9 span{font-size:.88rem;color:var(--muted)}
+  @media(max-width:640px){.grid9{grid-template-columns:1fr 1fr}}
+</style>
+<section id="inside">
+  <div class="wrap">
+    <span class="kicker mut">The library</span>
+    <h2 class="sechead">One library. Everything K-3.</h2>
+    <p class="seclead">Organized by grade, subject and skill — so you find what you need in seconds and print it in one.</p>
+    <div class="grid9">
+      <div class="g9"><b>Literacy &amp; Reading</b><span>Sight words, phonics, spelling</span></div>
+      <div class="g9"><b>Math &amp; Numbers</b><span>Counting, addition, worksheets</span></div>
+      <div class="g9"><b>Writing &amp; Tracing</b><span>Alphabet, handwriting, practice</span></div>
+      <div class="g9"><b>Shapes, Patterns &amp; Logic</b><span>Sorting, sequencing, mazes</span></div>
+      <div class="g9"><b>Motor Skills &amp; Art</b><span>Coloring, cutting, creativity</span></div>
+      <div class="g9"><b>Science &amp; Discovery</b><span>Life cycles, nature, charts</span></div>
+      <div class="g9"><b>Life Skills &amp; Routines</b><span>Chore charts, feelings, safety</span></div>
+      <div class="g9"><b>Kindergarten Prep</b><span>Readiness, review, practice</span></div>
+      <div class="g9"><b>Growing library</b><span>New sets added over time</span></div>
+    </div>
+    <p class="seclead" style="margin-top:24px">Pre-K through 3rd grade — six core subjects, organized by skill and ready to print.</p>
+  </div>
+</section>
+
+<!-- ===== SAMPLES / REAL PAGES ===== -->
+<style>
+  #samples{text-align:center}
+  .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:900px;margin:8px auto 0}
+  .sm{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm)}
+  .sm img{display:block;width:100%;height:214px;object-fit:cover;object-position:center top;background:#fff}
+  .sm .cap{padding:12px 15px;text-align:left}
+  .sm .cap b{font-family:var(--disp);font-weight:600;display:block;font-size:1rem}.sm .cap span{font-size:.84rem;color:var(--muted)}
+  @media(max-width:640px){.samples{grid-template-columns:1fr 1fr}}
+</style>
+<section id="samples">
+  <div class="wrap">
+    <span class="kicker">Real pages from the library</span>
+    <h2 class="sechead">Actual printables — not stock photos</h2>
+    <p class="seclead">A peek at the pages waiting inside: clean, kid-friendly, and ready to print on any home or classroom printer.</p>
+    <div style="max-width:820px;margin:4px auto 22px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)"><img src="flatlay.jpg" alt="A fanned stack of colorful printed worksheets beside a home printer and a cup of coffee" style="display:block;width:100%;height:auto"></div>
+    <div class="samples">
+      <div class="sm"><img src="math.jpg" alt="Counting, shapes and early addition worksheets"><div class="cap"><b>Math &amp; Numbers</b><span>Counting, shapes, early addition</span></div></div>
+      <div class="sm"><img src="literacy.jpg" alt="Sight words, alphabet tracing and spelling"><div class="cap"><b>Reading &amp; Writing</b><span>Sight words, tracing, spelling</span></div></div>
+      <div class="sm"><img src="alphabet.jpg" alt="Alphabet and sight word practice"><div class="cap"><b>Alphabet &amp; Sight Words</b><span>Letter and word recognition</span></div></div>
+      <div class="sm"><img src="numbers.jpg" alt="Number tracing, shape sorting, patterns and mazes"><div class="cap"><b>Logic &amp; Patterns</b><span>Sorting, sequencing, mazes</span></div></div>
+      <div class="sm"><img src="feelings.jpg" alt="Feelings chart for social-emotional learning"><div class="cap"><b>Life Skills &amp; SEL</b><span>Routines, feelings, safety</span></div></div>
+    </div>
+    <p class="seclead" style="margin-top:18px">Five of the 14,000+ pages waiting inside the library.</p>
+  </div>
+</section>
+
+<!-- ===== ANY MOMENT / PARENTS ===== -->
+<style>
+  #anymoment{text-align:center;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .occ-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:820px;margin:26px auto 0;text-align:left}
+  .occ{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+  .occ b{font-family:var(--disp);font-weight:600;display:block;margin-bottom:4px;font-size:1.05rem}.occ span{font-size:.92rem;color:var(--muted)}
+  @media(max-width:640px){.occ-grid{grid-template-columns:1fr}}
+</style>
+<section id="anymoment">
+  <div class="wrap">
+    <span class="kicker">More than worksheets</span>
+    <h2 class="sechead">The screen-free fix for every "I'm bored"</h2>
+    <p class="seclead">Hand them a tablet and they zone out. Hand them the right page and they lean in — learning without even noticing. One tap of the printer turns dead time into real progress, anywhere.</p>
+    <div class="occ-grid">
+      <div class="occ"><b>Rainy days &amp; school breaks</b><span>No more "I'm bored" by 9am — a whole summer of activities already on your drive.</span></div>
+      <div class="occ"><b>Restaurants &amp; waiting rooms</b><span>Slide a maze or counting page across the table and actually finish your coffee.</span></div>
+      <div class="occ"><b>Road trips &amp; flights</b><span>Print a stack before you go. Quiet, happy kids and zero screens the whole way.</span></div>
+      <div class="occ"><b>The kid who can't sit still</b><span>Short, hands-on, colorful pages built to hold a wiggly kid's attention, not lose it.</span></div>
+    </div>
+    <p class="bridge">And none of it is just busywork: every page builds the letters, numbers, focus and fine-motor skills kids carry into the classroom — side by side with you, not a tablet. The rare "keep them busy" that's actually good for them.</p>
+  </div>
+</section>
+
+<!-- ===== VALUE ===== -->
+<style>
+  #value{background:var(--navy);color:#fff;text-align:center}
+  #value h2{color:#fff}#value .seclead{color:rgba(255,255,255,.82)}#value .kicker{color:#f0cf8f}
+  .vcards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:860px;margin:0 auto 22px}
+  .vc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:24px 20px;text-align:left}
+  .vc .fig{font-family:var(--disp);font-weight:700;font-size:1.7rem;color:#f0cf8f}
+  .vc b{font-family:var(--disp);font-weight:600;display:block;margin:6px 0 4px;font-size:1.1rem}.vc span{font-size:.92rem;color:rgba(255,255,255,.8)}
+  @media(max-width:640px){.vcards{grid-template-columns:1fr}}
+</style>
+<section id="value">
+  <div class="wrap">
+    <span class="kicker">The math teachers do</span>
+    <h2 class="sechead">One payment replaces a year of $5 downloads</h2>
+    <p class="seclead">Teachers blow $500+ a year of their own money on resources. Parents blow more on workbooks and apps the kids ditch in a week. PrintNest is all of it — every subject, every kid — for one payment that costs less than a single workbook.</p>
+    <div style="max-width:720px;margin:4px auto 26px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.14)"><img src="authority.jpg" alt="Confident teacher holding a stack of ready-to-print worksheets in her classroom" style="display:block;width:100%;height:auto"></div>
+    <div class="vcards">
+      <div class="vc"><div class="fig">~5 hrs</div><b>Back every week</b><span>No more Sunday-night hunting or scrambling for "what do we do today?"</span></div>
+      <div class="vc"><div class="fig">$500+</div><b>Saved a year</b><span>Stop paying $5 a page and $25 a workbook. It's all in here.</span></div>
+      <div class="vc"><div class="fig">14,000+</div><b>Pages, forever</b><span>Every core subject, every kid, printed as many times as you want.</span></div>
+    </div>
+    <a class="btn" href="#plans">Unlock everything →</a>
+  </div>
+</section>
+
+<!-- ===== BONUSES ===== -->
+<style>
+  #bonus{text-align:center}
+  .blist{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:820px;margin:0 auto}
+  .bn{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:8px;padding:20px 18px;box-shadow:var(--shadow-sm);text-align:left}
+  .bn .tag{font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .bn b{font-family:var(--disp);font-weight:600;display:block;margin:7px 0 5px;font-size:1.12rem}.bn span{font-size:.9rem;color:var(--muted)}
+  .bn .px{margin-top:10px;font-weight:700;font-size:.85rem}
+  .bn .px .o{color:var(--muted);text-decoration:line-through;font-weight:400} .bn .px .f{color:var(--green)}
+  @media(max-width:640px){.blist{grid-template-columns:1fr}}
+</style>
+<section id="bonus">
+  <div class="wrap">
+    <span class="kicker">Founding-member bonuses</span>
+    <h2 class="sechead">Join now and these are included</h2>
+    <p class="seclead">Each one removes a reason to hesitate.</p>
+    <div class="blist">
+      <div class="bn"><div class="tag">Bonus 1 · so you start fast</div><b>Start-Here Kits by grade</b><span>A curated set for Pre-K, K, 1st, 2nd and 3rd — so you're never lost in a large library. Print your first lesson in minutes.</span><div class="px"><span class="o">$19</span> <span class="f">Included free</span></div></div>
+      <div class="bn"><div class="tag">Bonus 2 · so one copy lasts forever</div><b>Print, Laminate &amp; Reuse Guide</b><span>How to print, laminate and reuse your favorite pages so one download lasts the whole year — for a class or for siblings.</span><div class="px"><span class="o">$19</span> <span class="f">Included free</span></div></div>
+      <div class="bn"><div class="tag">Bonus 3 · so day one is easy</div><b>The No-Prep Starter Pack</b><span>One hundred ready-to-print pages to use the moment you log in.</span><div class="px"><span class="o">$29</span> <span class="f">Included free</span></div></div>
+      <div class="bn"><div class="tag">Bonus 4 · so you teach, not build</div><b>Editable Teaching Slides</b><span>Done-for-you lesson slides you can adjust in minutes.</span><div class="px"><span class="o">$39</span> <span class="f">Included free</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOR YOU IF ===== -->
+<style>
+  #foryou{background:var(--paper2);text-align:center}
+  .forlist{max-width:640px;margin:0 auto;text-align:left;display:grid;gap:10px}
+  .fl{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:14px 18px;font-weight:500;box-shadow:var(--shadow-sm)}
+  .fl::before{content:"—  ";color:var(--brick);font-weight:700}
+</style>
+<section id="foryou">
+  <div class="wrap">
+    <span class="kicker mut">Who it's for</span>
+    <h2 class="sechead">PrintNest is for you if…</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:820px;margin:24px auto 4px">
+      <figure style="margin:0"><div style="border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)"><img src="who_home.jpg" alt="Homeschool parent and child doing a counting worksheet at the kitchen table" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover"></div><figcaption style="font-size:.8rem;color:var(--muted);font-weight:600;margin-top:8px">Homeschool parents</figcaption></figure>
+      <figure style="margin:0"><div style="border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)"><img src="who_teacher.jpg" alt="Teacher guiding two students through a phonics worksheet in a bright classroom" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover"></div><figcaption style="font-size:.8rem;color:var(--muted);font-weight:600;margin-top:8px">Classroom teachers</figcaption></figure>
+      <figure style="margin:0"><div style="border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-sm)"><img src="who_cafe.jpg" alt="Parent and child at a cafe table with a printed maze activity" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover"></div><figcaption style="font-size:.8rem;color:var(--muted);font-weight:600;margin-top:8px">Busy parents</figcaption></figure>
+    </div>
+    <div class="forlist" style="margin-top:20px">
+      <div class="fl">You're a teacher done burning Sunday night — and your own paycheck — on worksheets</div>
+      <div class="fl">You're a mom who wants your kid learning, not melting into a screen all summer</div>
+      <div class="fl">You're done hearing "I'm bored" on every rainy day, road trip and restaurant dinner</div>
+      <div class="fl">You homeschool kids 3–8 and want structure without building it from scratch</div>
+      <div class="fl">You're tired of $5-a-page and $25 workbooks your kid finishes in one sitting</div>
+      <div class="fl">You want real time with your kid that's fun and actually teaches them something</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFFER STACK ===== -->
+<style>
+  #offer{text-align:center}
+  .stack{max-width:640px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);overflow:hidden}
+  .stack .srow{display:flex;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line);text-align:left;font-size:.95rem}
+  .stack .srow b{font-family:var(--disp);font-weight:600}.stack .srow .v{color:var(--muted);white-space:nowrap}.stack .srow .v.free{color:var(--green);font-weight:700}
+  .stack .total{display:flex;justify-content:space-between;padding:15px 22px;background:var(--soft);font-family:var(--disp);font-weight:600}
+  .stack .final{padding:26px 22px}
+  .stack .final .big{font-family:var(--disp);font-weight:700;font-size:2.7rem;color:var(--ink);line-height:1}
+  .stack .final .cond{font-size:.88rem;color:var(--muted);margin:5px 0 16px}
+</style>
+<section id="offer">
+  <div class="wrap">
+    <span class="kicker">The founding offer</span>
+    <h2 class="sechead">Everything you get today</h2>
+    <div class="stack">
+      <div class="srow"><b>Full K-3 Printable Library (lifetime)</b><span class="v">$150</span></div>
+      <div class="srow"><span>Start-Here Kits by grade</span><span class="v free">Free · $19</span></div>
+      <div class="srow"><span>Print, Laminate &amp; Reuse Guide</span><span class="v free">Free · $19</span></div>
+      <div class="srow"><span>No-Prep Starter Pack</span><span class="v free">Free · $29</span></div>
+      <div class="srow"><span>Editable Teaching Slides</span><span class="v free">Free · $39</span></div>
+      <div class="srow"><span>Weekly new drops, forever</span><span class="v free">Included</span></div>
+      <div class="total"><span>Total value</span><span>$256+</span></div>
+      <div class="final">
+        <div><span style="text-decoration:line-through;color:var(--muted)">$256+</span> &nbsp;today just</div>
+        <div class="big">$47</div>
+        <div class="cond">one-time payment · lifetime access · no monthly fee</div>
+        <a class="btn" href="#plans">Claim founding access →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEMBERS PREVIEW ===== -->
+<style>#members{background:var(--paper2);text-align:center}</style>
+<section id="members">
+  <div class="wrap">
+    <span class="kicker mut">A look inside</span>
+    <h2 class="sechead">Log in. Search by skill. Print.</h2>
+    <p class="seclead">Everything tagged by grade, subject and standard — so the right resource is always three clicks away.</p>
+    <div class="ph">Screenshot: members-area / library dashboard (add once the library is built)</div>
+  </div>
+</section>
+
+<!-- ===== PLANS ===== -->
+<style>
+  #plans{text-align:center}
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:780px;margin:12px auto 0;align-items:start}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 24px;box-shadow:var(--shadow-sm);text-align:left;position:relative}
+  .plan.best{border:1.5px solid var(--brick);box-shadow:var(--shadow)}
+  .plan .besttag{position:absolute;top:-12px;left:24px;background:var(--brick);color:#fff;font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:5px}
+  .plan h3{font-family:var(--disp);font-size:1.2rem;font-weight:600}
+  .plan .de{color:var(--muted);text-decoration:line-through;font-size:.9rem;margin-top:12px}
+  .plan .pr{font-family:var(--disp);font-weight:700;font-size:2.4rem;color:var(--ink);line-height:1}
+  .plan .un{font-size:.85rem;color:var(--muted);margin-bottom:16px}
+  .plan ul{list-style:none;padding:0;margin:0 0 20px;font-size:.92rem;display:grid;gap:9px}
+  .plan ul li{padding-left:20px;position:relative}
+  .plan ul li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .plan .save{display:inline-block;background:var(--soft);color:var(--brick-d);font-weight:700;font-size:.78rem;padding:4px 10px;border-radius:5px;margin-bottom:12px}
+  .plan .btn{width:100%}
+  .securenote{font-size:.78rem;color:var(--muted);margin-top:12px;text-align:center}
+  @media(max-width:640px){.plans{grid-template-columns:1fr}}
+</style>
+<section id="plans">
+  <div class="wrap">
+    <span class="kicker">Choose your access</span>
+    <h2 class="sechead">Join PrintNest</h2>
+    <p class="seclead">Instant access after checkout. 100% digital. Cancel anytime on the monthly plan.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Monthly</h3>
+        <div class="pr" style="margin-top:12px">$12.99</div>
+        <div class="un">per month · cancel anytime</div>
+        <ul>
+          <li>Full library access</li>
+          <li>New sets added over time</li>
+          <li>Print unlimited</li>
+          <li>Cancel in one click</li>
+        </ul>
+        <!-- SWAP href for your real Shopify/Stripe monthly checkout -->
+        <a class="btn ghost" href="https://YOUR-CHECKOUT/monthly">Start monthly</a>
+        <div class="securenote">Secure checkout · instant access</div>
+      </div>
+      <div class="plan best">
+        <span class="besttag">Founding · closing soon</span>
+        <h3>Lifetime</h3>
+        <div class="save">One payment · never pay again</div>
+        <div class="de">$256+ value</div>
+        <div class="pr">$47</div>
+        <div class="un">one-time · yours forever</div>
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>Lifetime access — no renewals</li>
+          <li>Start-Here Kits by grade (free)</li>
+          <li>Print, Laminate &amp; Reuse Guide (free)</li>
+          <li>No-Prep Starter Pack (free)</li>
+          <li>Editable Teaching Slides (free)</li>
+          <li>All future drops included</li>
+        </ul>
+        <!-- SWAP href for your real Shopify/Stripe lifetime checkout -->
+        <a class="btn" href="https://YOUR-CHECKOUT/lifetime">Claim founding lifetime — $47</a>
+        <div class="securenote">Secure checkout · 30-day result guarantee</div>
+      </div>
+    </div>
+    <p class="seclead" style="margin-top:20px">At checkout you can add themed mega-bundles for a few dollars more.</p>
+  </div>
+</section>
+
+<!-- ===== REVIEWS (PLACEHOLDER) ===== -->
+<style>
+  #reviews{background:var(--paper2);text-align:center}
+  .revwrap{max-width:780px;margin:0 auto}
+  .revnote{background:#fbf1e2;border:1px solid var(--gold);border-radius:8px;padding:18px 20px;color:var(--brick-d);font-weight:500;text-align:left}
+  .revgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:var(--shadow-sm);text-align:left;opacity:.6}
+  .rev .st{color:var(--gold)}.rev p{font-size:.92rem;margin:8px 0}.rev .who{font-family:var(--disp);font-weight:600;font-size:.85rem;color:var(--muted)}
+  @media(max-width:640px){.revgrid{grid-template-columns:1fr}}
+</style>
+<section id="reviews">
+  <div class="wrap revwrap">
+    <span class="kicker mut">What members say</span>
+    <h2 class="sechead">Reviews from members</h2>
+    <div class="revnote"><b>Placeholder — real reviews only.</b> Add genuine teacher and parent reviews (with permission) once sales start. No invented testimonials: fake reviews break platform rules and get ad accounts banned. The cards below are the layout.</div>
+    <div class="revgrid">
+      <div class="rev"><div class="st">★★★★★</div><p>[ real member review here ]</p><div class="who">Name · Role / State</div></div>
+      <div class="rev"><div class="st">★★★★★</div><p>[ real member review here ]</p><div class="who">Name · Role / State</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GUARANTEE ===== -->
+<style>
+  #guarantee{text-align:center}
+  .gbox{max-width:700px;margin:0 auto;background:var(--card);border:1px solid var(--green);border-radius:10px;padding:32px 28px;box-shadow:var(--shadow)}
+  .gbox h3{font-family:var(--disp);font-size:1.45rem;font-weight:600}.gbox p{color:var(--muted);margin:14px 0 0}
+</style>
+<section id="guarantee">
+  <div class="wrap">
+    <svg width="60" height="60" viewBox="0 0 48 48" fill="none" style="display:block;margin:0 auto 12px"><path d="M24 3l17 6v11c0 12-7.5 20.5-17 25C14.5 40.5 7 32 7 20V9l17-6z" fill="#eaf4ee" stroke="#2f7d52" stroke-width="2"/><path d="M16 24l5.5 5.5L33 18" stroke="#2f7d52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="gbox">
+      <h3>The 30-Day Prep-Free Guarantee</h3>
+      <p>Use PrintNest for 30 days. If it doesn't save you at least one full prep night, email us — we'll refund every penny <b>and you keep the Start-Here Kits and Starter Pack</b>. Either it gives you your time back, or it's free. The risk is entirely on us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW ===== -->
+<style>
+  #how{background:var(--card);text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .dsteps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:860px;margin:0 auto}
+  .ds{text-align:left}
+  .ds .n{font-family:var(--disp);font-weight:700;color:var(--brick);font-size:1.2rem}
+  .ds b{font-family:var(--disp);font-weight:600;display:block;margin-top:4px}.ds span{font-size:.86rem;color:var(--muted)}
+  @media(max-width:640px){.dsteps{grid-template-columns:1fr 1fr;gap:22px 14px}}
+</style>
+<section id="how">
+  <div class="wrap">
+    <span class="kicker">Instant access</span>
+    <h2 class="sechead">How it works</h2>
+    <div class="dsteps" style="margin-top:24px">
+      <div class="ds"><div class="n">01</div><b>Join</b><span>Monthly or lifetime</span></div>
+      <div class="ds"><div class="n">02</div><b>Log in</b><span>Instant access by email</span></div>
+      <div class="ds"><div class="n">03</div><b>Search</b><span>By grade, subject, skill</span></div>
+      <div class="ds"><div class="n">04</div><b>Print &amp; teach</b><span>Unlimited, forever</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<style>
+  #faq{text-align:center}
+  .faqs{max-width:740px;margin:0 auto;text-align:left}
+  details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 20px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+  summary{font-family:var(--disp);font-weight:600;cursor:pointer;padding:15px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:1.02rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--brick);font-size:1.4rem;font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 16px;color:var(--muted);font-size:.94rem}
+</style>
+<section id="faq">
+  <div class="wrap">
+    <span class="kicker mut">Questions</span>
+    <h2 class="sechead">Frequently asked</h2>
+    <div class="faqs" style="margin-top:20px">
+      <details open><summary>Is this digital or physical?</summary><p>100% digital. You get instant online access and print the resources yourself — nothing is mailed.</p></details>
+      <details><summary>What grades does it cover?</summary><p>Pre-K through 3rd grade (with some 4th-grade and up), across phonics, reading, writing, math, SEL and more.</p></details>
+      <details><summary>I'm a parent, not a teacher — is this for me?</summary><p>Absolutely. Parents and homeschoolers use PrintNest every day — for rainy afternoons, school breaks, restaurants, road trips, and screen-free time that actually teaches. Pick your child's level, print, and go.</p></details>
+      <details><summary>What does the library cover?</summary><p>Six core early-learning subjects for Pre-K to 3rd grade: literacy and reading, math and numbers, writing and tracing, shapes/patterns/logic, motor skills and art, plus life skills and routines — more than 14,000 pages, organized by subject and skill.</p></details>
+      <details><summary>Will it match what I'm teaching this week?</summary><p>Everything is organized by subject and skill, so you search the skill you just taught — counting, short vowels, addition to 20 — and pull the page that matches. No reformatting: print and go.</p></details>
+      <details><summary>There's so much — where do I start?</summary><p>That's what the Start-Here Kits are for. Pick your grade, open the kit, and print your first ready-to-teach lesson in minutes.</p></details>
+      <details><summary>Is it actually low-prep?</summary><p>Yes — print and go. Most resources need zero prep, and nothing is a wall of print that shuts your strugglers down.</p></details>
+      <details><summary>What's the difference between Monthly and Lifetime?</summary><p>Monthly is $12.99/mo, cancel anytime. Founding Lifetime is one payment of $47 for permanent access plus all four bonuses — the best value, and it closes once founding spots fill.</p></details>
+      <details><summary>What if it's not for me?</summary><p>You're covered by the 30-Day Prep-Free Guarantee: if it doesn't save you at least one full prep night, email us within 30 days for a full refund — and keep the bonuses.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<style>
+  #final{background:var(--navy);color:#fff;text-align:center}
+  #final h2{color:#fff}#final .lead{color:rgba(255,255,255,.85);max-width:56ch;margin:0 auto 24px}#final .kicker{color:#f0cf8f}
+  .recap{display:grid;gap:9px;max-width:480px;margin:0 auto 26px;text-align:left}
+  .recap div{border-bottom:1px solid rgba(255,255,255,.14);padding:10px 2px;font-weight:500}
+  .recap div::before{content:"✓  ";color:#f0cf8f;font-weight:800}
+</style>
+<section id="final">
+  <div class="wrap">
+    <span class="kicker">Get your Sunday nights back</span>
+    <h2 class="sechead">The expensive choice is saying no</h2>
+    <p class="lead">$47, once — less than a single workbook. 14,000+ pages that turn screen time into learning time, for every kid you've got, forever. Teachers get their Sundays back. Parents get a kid who's busy, happy and actually learning. Passing this up is the pricey choice.</p>
+    <div class="recap">
+      <div>14,000+ K-3 printables, organized by subject &amp; skill</div>
+      <div>Screen-free learning for home, the car, restaurants and every school break</div>
+      <div>Four founding-member bonuses, included</div>
+      <div>Lifetime access, with new sets added over time</div>
+      <div>30-day result guarantee — the risk is ours</div>
+    </div>
+    <a class="btn" href="#plans">Claim founding lifetime — $47</a>
+    <div class="chips" style="margin-top:22px">
+      <span class="chip" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff">Secure checkout</span>
+      <span class="chip" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff">Instant access</span>
+      <span class="chip" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff">30-day guarantee</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<style>
+  .ft{background:#101823;color:#c6ccd6;padding:32px 0;font-size:.85rem;text-align:center}
+  .ft .lg{font-family:var(--disp);font-weight:700;color:#fff;font-size:1.15rem;margin-bottom:8px}
+  .ft a{color:#f0cf8f}
+</style>
+<footer class="ft">
+  <div class="wrap">
+    <div class="lg">PrintNest</div>
+    <div>The prep-free K-3 printable library for teachers &amp; homeschool parents · Support: <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></div>
+    <div style="opacity:.72;max-width:64ch;margin:12px auto 0">All products are digital downloads — nothing is shipped. PrintNest is an independent resource library and is not affiliated with any school district or curriculum publisher.</div>
+  </div>
+</footer>
+
+</body>
+</html>
