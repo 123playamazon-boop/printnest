@@ -385,6 +385,43 @@
       <div><b>No experience needed</b><span>The material carries the lesson — you just guide, and get paid for your time.</span></div>
       <div><b>Nothing to prepare</b><span>The whole K-3 curriculum is done: print in minutes, reuse it all year.</span></div>
     </div>
+
+    <style>
+      .calc{max-width:560px;margin:36px auto 0;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:28px 26px;text-align:left}
+      .calc h3{font-family:var(--disp);font-weight:600;font-size:1.3rem;text-align:center;margin-bottom:6px}
+      .calc .calc-sub{color:var(--muted);font-size:.9rem;text-align:center;margin-bottom:22px}
+      .calc-row{margin-bottom:20px}
+      .calc-row .lab{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+      .calc-row label{font-weight:600;font-size:.92rem}
+      .calc-row .calc-val{color:var(--brick);font-weight:700;font-family:var(--disp);font-size:1.15rem;white-space:nowrap}
+      .calc input[type=range]{width:100%;accent-color:var(--brick);height:6px;margin-top:10px;cursor:pointer}
+      .calc-out{margin-top:10px;padding:20px;border-radius:12px;background:var(--paper2);text-align:center}
+      .calc-out>span{font-size:.9rem;color:var(--muted);font-weight:600}
+      .calc-total{font-family:var(--disp);font-weight:700;font-size:2.7rem;color:var(--ink);line-height:1.05;margin:4px 0}
+      .calc-out small{color:var(--muted);font-size:.8rem;display:block;margin-top:4px}
+    </style>
+    <div class="calc">
+      <h3>See what a few hours a week could add up to</h3>
+      <p class="calc-sub">Slide in your own numbers. This is only a quick estimate from what you enter — not a promise of income.</p>
+      <div class="calc-row">
+        <div class="lab"><label for="cPrice">What you charge per student, per session</label><span class="calc-val" id="cPriceV">$15</span></div>
+        <input type="range" id="cPrice" min="5" max="40" step="1" value="15" aria-label="Price per student per session">
+      </div>
+      <div class="calc-row">
+        <div class="lab"><label for="cStud">Students per group</label><span class="calc-val" id="cStudV">6</span></div>
+        <input type="range" id="cStud" min="1" max="20" step="1" value="6" aria-label="Students per group">
+      </div>
+      <div class="calc-row">
+        <div class="lab"><label for="cSess">Sessions per week</label><span class="calc-val" id="cSessV">2</span></div>
+        <input type="range" id="cSess" min="1" max="7" step="1" value="2" aria-label="Sessions per week">
+      </div>
+      <div class="calc-out">
+        <span>Your estimated monthly total</span>
+        <div class="calc-total" id="cTotal">$720</div>
+        <small>Based on about 4 weeks a month. Your real results depend entirely on you.</small>
+      </div>
+    </div>
+
     <div style="margin-top:28px"><a class="btn" href="#pricing">Get instant access, $47</a></div>
   </div>
 </section>
@@ -594,6 +631,19 @@
     function upd(){ if(cb.checked){ cta.href=L59; cta.textContent="Claim lifetime + Seasonal Pack, $59"; } else { cta.href=L47; cta.textContent="Claim founding lifetime, $47"; } }
     cb.addEventListener('change',upd); upd();
   }
+})();
+(function(){
+  var p=document.getElementById('cPrice'), s=document.getElementById('cStud'), se=document.getElementById('cSess');
+  if(!p||!s||!se) return;
+  function calc(){
+    document.getElementById('cPriceV').textContent='$'+p.value;
+    document.getElementById('cStudV').textContent=s.value;
+    document.getElementById('cSessV').textContent=se.value;
+    var monthly=(+p.value)*(+s.value)*(+se.value)*4;
+    document.getElementById('cTotal').textContent='$'+monthly.toLocaleString('en-US');
+  }
+  [p,s,se].forEach(function(el){el.addEventListener('input',calc)});
+  calc();
 })();
 </script>
 </body>
