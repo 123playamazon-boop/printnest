@@ -626,14 +626,48 @@
 
 <script>
 (function(){
+  // --- clickid capture + Stripe client_reference_id passthrough (NewsBreak attribution) ---
+  function clickId(){
+    try{
+      var u=new URLSearchParams(location.search), c=u.get('clickid')||u.get('click_id')||u.get('cid');
+      if(c){ try{localStorage.setItem('ll_clickid',c);}catch(e){} return c; }
+      return localStorage.getItem('ll_clickid')||'';
+    }catch(e){ return ''; }
+  }
+  function withRef(url){
+    var c=clickId(); if(!c||!url) return url;
+    return url + (url.indexOf('?')>-1?'&':'?') + 'client_reference_id=' + encodeURIComponent(c);
+  }
+  function trackIC(){
+    try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'initiate_checkout'});}catch(e){}
+    try{if(window.clarity)window.clarity('event','initiate_checkout');}catch(e){}
+    try{if(window.nbpix)window.nbpix('track','InitiateCheckout');}catch(e){}
+  }
+  function decorate(){
+    [].forEach.call(document.querySelectorAll('a[href*="buy.stripe.com"]'),function(a){
+      if(!a.getAttribute('data-base')) a.setAttribute('data-base',a.getAttribute('href'));
+      a.setAttribute('href',withRef(a.getAttribute('data-base')));
+    });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');
+    if(a) trackIC();
+  },true);
+  // --- order bump toggle (carries clickid into the checkout it swaps to) ---
   var L47="https://buy.stripe.com/8x2cN569NeHbf5RdINfMA15",
       L59="https://buy.stripe.com/fZu9ATfKnbuZ0aXawBfMA16",
       cb=document.getElementById('bumpToggle'),
       cta=document.getElementById('mainCta');
   if(cb&&cta){
-    function upd(){ if(cb.checked){ cta.href=L59; cta.textContent="Claim lifetime + Seasonal Pack, $39"; } else { cta.href=L47; cta.textContent="Claim founding lifetime, $27"; } }
+    function upd(){
+      var base=cb.checked?L59:L47;
+      cta.setAttribute('data-base',base);
+      cta.textContent=cb.checked?"Claim lifetime + Seasonal Pack, $39":"Claim founding lifetime, $27";
+      cta.href=withRef(base);
+    }
     cb.addEventListener('change',upd); upd();
   }
+  decorate();
 })();
 (function(){
   var p=document.getElementById('cPrice'), s=document.getElementById('cStud'), se=document.getElementById('cSess');
@@ -647,6 +681,37 @@
   }
   [p,s,se].forEach(function(el){el.addEventListener('input',calc)});
   calc();
+})();
+(function(){
+  // --- exit-intent popup: offer the free sample before they leave (desktop) ---
+  if(window.innerWidth<760) return;
+  var css='#llExit{position:fixed;inset:0;background:rgba(26,36,48,.55);display:flex;align-items:center;justify-content:center;z-index:9999;padding:20px}'
+    +'#llExit .llx-card{background:#fff;max-width:420px;width:100%;border-radius:18px;padding:30px 26px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.3);position:relative}'
+    +'#llExit .llx-x{position:absolute;top:10px;right:16px;border:0;background:none;font-size:1.7rem;line-height:1;color:#9aa3ad;cursor:pointer}'
+    +'#llExit .llx-eye{text-transform:uppercase;letter-spacing:.08em;font-size:.72rem;font-weight:700;color:var(--brick);margin-bottom:8px}'
+    +'#llExit h3{font-family:Fraunces,serif;font-size:1.5rem;margin:0 0 10px;color:var(--ink)}'
+    +'#llExit p{color:var(--muted);font-size:.98rem;margin:0 0 18px}'
+    +'#llExit .llx-btn{display:inline-block;background:var(--brick);color:#fff;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none}'
+    +'#llExit .llx-no{display:block;margin:14px auto 0;border:0;background:none;color:#9aa3ad;font-size:.85rem;cursor:pointer;text-decoration:underline}';
+  var st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+  var shown=false;
+  function show(){
+    if(shown){return;} try{if(sessionStorage.getItem('ll_exit'))return;}catch(e){} shown=true;
+    try{sessionStorage.setItem('ll_exit','1');}catch(e){}
+    var o=document.createElement('div'); o.id='llExit';
+    o.innerHTML='<div class="llx-card"><button class="llx-x" aria-label="Close">×</button>'
+      +'<div class="llx-eye">Before you go</div>'
+      +'<h3>Grab 6 free pages — no email needed</h3>'
+      +'<p>See the quality for yourself. Download 6 real printable pages free, then decide.</p>'
+      +'<a class="llx-btn" href="little-learners-free-sample.pdf" target="_blank" rel="noopener">Get 6 free pages (PDF)</a>'
+      +'<button class="llx-no">No thanks, I’ll pass</button></div>';
+    document.body.appendChild(o);
+    function close(){o.remove();}
+    o.querySelector('.llx-x').onclick=close;
+    o.querySelector('.llx-no').onclick=close;
+    o.onclick=function(e){if(e.target===o)close();};
+  }
+  document.addEventListener('mouseout',function(e){ if(e.clientY<=0 && !e.relatedTarget) show(); });
 })();
 </script>
 </body>

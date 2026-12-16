@@ -75,5 +75,25 @@
     </div>
   </div>
 </main>
+<script>
+(function(){
+  function clickId(){
+    try{ var u=new URLSearchParams(location.search), c=u.get('clickid')||u.get('click_id')||u.get('cid');
+      if(c){try{localStorage.setItem('ll_clickid',c);}catch(e){} return c;}
+      return localStorage.getItem('ll_clickid')||''; }catch(e){return '';}
+  }
+  function withRef(url){ var c=clickId(); if(!c||!url) return url;
+    return url + (url.indexOf('?')>-1?'&':'?') + 'client_reference_id=' + encodeURIComponent(c); }
+  [].forEach.call(document.querySelectorAll('a[href*="buy.stripe.com"]'),function(a){
+    if(!a.getAttribute('data-base')) a.setAttribute('data-base',a.getAttribute('href'));
+    a.setAttribute('href',withRef(a.getAttribute('data-base')));
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="buy.stripe.com"]');
+    if(a){ try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'initiate_checkout'});}catch(x){}
+      try{if(window.clarity)window.clarity('event','initiate_checkout');}catch(x){} }
+  },true);
+})();
+</script>
 </body>
 </html>
